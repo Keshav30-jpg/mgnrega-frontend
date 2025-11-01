@@ -1,0 +1,9 @@
+[Unit]
+Description=Run ETL fetch for mgnrega
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/var/www/mgnrega-backend
+Environment=PATH=/var/www/mgnrega-backend/venv/bin
+ExecStart=/var/www/mgnrega-backend/venv/bin/python backend/etl_fetch.py
